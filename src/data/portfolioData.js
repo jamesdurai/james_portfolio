@@ -2,8 +2,8 @@ export const HERO_META = {
   name: 'James Durai',
   monogram: 'JD/26',
   role: 'Creative Frontend Developer & Motion Engineer',
-  location: 'San Francisco / Remote',
-  availability: 'Available for Q2 Commissions',
+  location: 'INDIA / Remote',
+  availability: 'Available for Creative Projects',
   headlineLines: [
     'CRAFTING',
     'KINETIC WEB',

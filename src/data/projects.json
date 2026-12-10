@@ -1,0 +1,194 @@
+[
+  {
+    "id": "kinetix-audio",
+    "index": "01",
+    "title": "KINETIX AUDIO",
+    "slug": "kinetix-audio",
+    "subtitle": "Spatial Sound Synthesizer & Cloud Preset Engine",
+    "summary": "A full-stack Web Audio synthesizer and flagship hardware launch platform featuring real-time DSP waveforms, collaborative preset sharing, and scroll-driven 3D hardware teardowns.",
+    "techStack": ["React", "GSAP", "Web Audio API", "Tailwind CSS", "Node.js", "MongoDB"],
+    "category": "fullstack",
+    "liveUrl": "https://kinetix-audio.example.com",
+    "repoUrl": "https://github.com/jamesdurai/kinetix-audio",
+    "featured": true,
+    "sortOrder": 1,
+    "year": "2026",
+    "client": "Kinetix Labs Berlin",
+    "role": "Lead Creative & Full-Stack Engineer",
+    "duration": "10 Weeks",
+    "visualStyle": "waveform",
+    "metrics": [
+      { "label": "Frame Budget", "value": "60 FPS" },
+      { "label": "Presets Shared", "value": "18,400+" },
+      { "label": "Avg. Session", "value": "4m 18s" }
+    ],
+    "challenge": "Deliver zero-latency browser audio synthesis alongside live cloud preset synchronization without exceeding a 1.2s mobile FCP budget.",
+    "solution": "Built an AudioWorklet-backed DSP core paired with Lenis-synchronized GSAP ScrollTrigger timelines and procedural harmonic visualizers.",
+    "deliverables": [
+      "Real-time Web Audio harmonic synthesizer",
+      "Lenis + ScrollTrigger hardware teardown",
+      "Tactile preset playground & UI controls",
+      "Sub-1.1s First Contentful Paint pipeline"
+    ]
+  },
+  {
+    "id": "monolith-os",
+    "index": "02",
+    "title": "MONOLITH OS",
+    "slug": "monolith-os",
+    "subtitle": "Brutalist AI Workspace & Realtime Command Platform",
+    "summary": "A keyboard-first spatial workspace combining oversized kinetic typography with WebSocket command synchronization and an interactive command palette sandbox.",
+    "techStack": ["React", "TypeScript", "Lenis", "Tailwind CSS", "WebSockets", "Node.js"],
+    "category": "fullstack",
+    "liveUrl": "https://monolith-os.example.com",
+    "repoUrl": "https://github.com/jamesdurai/monolith-os",
+    "featured": true,
+    "sortOrder": 2,
+    "year": "2025",
+    "client": "Monolith Computing",
+    "role": "Principal Frontend Architect",
+    "duration": "8 Weeks",
+    "visualStyle": "architecture",
+    "metrics": [
+      { "label": "Conversion Lift", "value": "+64%" },
+      { "label": "Lighthouse Perf", "value": "99 / 100" },
+      { "label": "Waitlist Signups", "value": "42,000+" }
+    ],
+    "challenge": "Showcase the sub-20ms responsiveness of a spatial OS directly on the marketing flagship while keeping motion fluid at 60fps.",
+    "solution": "Engineered an interactive live command sandbox backed by GPU-composited character-mask choreography and magnetic navigation tokens.",
+    "deliverables": [
+      "Interactive keyboard command palette sandbox",
+      "Modular kinetic typography animation system",
+      "Multi-theme CSS token compiler",
+      "Automated Lighthouse CI performance gates"
+    ]
+  },
+  {
+    "id": "solaris-gt-r",
+    "index": "03",
+    "title": "SOLARIS GT-R",
+    "slug": "solaris-gt-r",
+    "subtitle": "Live Aero Telemetry Configurator & Collector Portal",
+    "summary": "A high-contrast motorsport configurator streaming wind-tunnel downforce telemetry curves with bespoke carbon-weave micro-interactions.",
+    "techStack": ["React", "Canvas 2D", "GSAP", "Lenis", "Tailwind CSS"],
+    "category": "creative",
+    "liveUrl": "https://solaris-gtr.example.com",
+    "repoUrl": "https://github.com/jamesdurai/solaris-gtr",
+    "featured": true,
+    "sortOrder": 3,
+    "year": "2025",
+    "client": "Solaris Motorsport",
+    "role": "Creative Motion Engineer",
+    "duration": "12 Weeks",
+    "visualStyle": "telemetry",
+    "metrics": [
+      { "label": "Reservation Leads", "value": "3.2x" },
+      { "label": "Render Latency", "value": "4.1ms" },
+      { "label": "FWA Recognition", "value": "SOTD" }
+    ],
+    "challenge": "Visualize multi-channel aerodynamic telemetry curves in a cinematic scroll narrative without overwhelming collectors.",
+    "solution": "Combined pinned GSAP horizontal sections with a 60fps Canvas airflow particle simulation and contextual custom cursor probes.",
+    "deliverables": [
+      "Pinned horizontal telemetry showcase",
+      "60fps Canvas 2D airflow simulation",
+      "Bespoke specification drawer & dossier export",
+      "Contextual custom cursor telemetry probes"
+    ]
+  },
+  {
+    "id": "verdant-pay",
+    "index": "04",
+    "title": "VERDANT PAY",
+    "slug": "verdant-pay",
+    "subtitle": "Multi-Currency Treasury Ledger & Developer Console",
+    "summary": "A B2B treasury dashboard and webhook debugger engineered for high-throughput FX settlement, idempotent API keys, and audit-grade financial reporting.",
+    "techStack": ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    "category": "fullstack",
+    "liveUrl": "https://verdant-pay.example.com",
+    "repoUrl": "https://github.com/jamesdurai/verdant-pay",
+    "featured": true,
+    "sortOrder": 4,
+    "year": "2025",
+    "client": "Verdant Financial",
+    "role": "Senior Full-Stack Engineer",
+    "duration": "14 Weeks",
+    "visualStyle": "architecture",
+    "metrics": [
+      { "label": "P99 API Latency", "value": "38ms" },
+      { "label": "Daily Volume", "value": "$14M+" },
+      { "label": "Uptime SLA", "value": "99.99%" }
+    ],
+    "challenge": "Eliminate visual clutter in enterprise treasury workflows while enforcing strict idempotency and real-time webhook inspection.",
+    "solution": "Architected a modular ledger interface with live event streams, keyboard-navigable financial tables, and crisp obsidian contrast.",
+    "deliverables": [
+      "Real-time webhook payload inspector",
+      "Role-based access control & audit logs",
+      "Keyboard-navigable financial ledger UI",
+      "Design system & component library"
+    ]
+  },
+  {
+    "id": "nocturne-09",
+    "index": "05",
+    "title": "NOCTURNE 09",
+    "slug": "nocturne-09",
+    "subtitle": "Interactive Digital Exhibition & Curatorial Archive",
+    "summary": "A nocturnal museum archive cataloging 90+ European generative light installations with fluid spatial transitions and curatorial dossiers.",
+    "techStack": ["React", "GSAP", "Lenis", "Tailwind CSS", "WebGL"],
+    "category": "creative",
+    "liveUrl": "https://nocturne-archive.example.com",
+    "repoUrl": "https://github.com/jamesdurai/nocturne-09",
+    "featured": false,
+    "sortOrder": 5,
+    "year": "2024",
+    "client": "Fondation Lumiere Paris",
+    "role": "Interactive Art Director",
+    "duration": "7 Weeks",
+    "visualStyle": "monolith",
+    "metrics": [
+      { "label": "Exhibition Views", "value": "185K" },
+      { "label": "Bounce Rate", "value": "14.2%" },
+      { "label": "Press Features", "value": "18" }
+    ],
+    "challenge": "Preserve the meditative atmosphere of a physical light gallery while supporting instant filtering across 90+ archival works.",
+    "solution": "Built an obsidian-first editorial grid paired with a slide-over dossier drawer that preserves exact Lenis scroll position.",
+    "deliverables": [
+      "Curatorial slide-over dossier drawer",
+      "Fluid index scrubbing & keyboard navigation",
+      "Reduced-motion accessibility parity",
+      "Dual-axis archival marquee"
+    ]
+  },
+  {
+    "id": "pulse-telemetry",
+    "index": "06",
+    "title": "PULSE TELEMETRY",
+    "slug": "pulse-telemetry",
+    "subtitle": "Distributed Edge Observability & Motion Profiler",
+    "summary": "A developer tooling suite tracking Core Web Vitals, frame-drop histograms, and edge API trace waterfalls across global deployments in real time.",
+    "techStack": ["React", "Web Workers", "Vite", "Node.js", "Canvas 2D"],
+    "category": "systems",
+    "liveUrl": "https://pulse-telemetry.example.com",
+    "repoUrl": "https://github.com/jamesdurai/pulse-telemetry",
+    "featured": true,
+    "sortOrder": 6,
+    "year": "2026",
+    "client": "Pulse Observability",
+    "role": "Systems & Frontend Architect",
+    "duration": "11 Weeks",
+    "visualStyle": "telemetry",
+    "metrics": [
+      { "label": "Ingest Rate", "value": "25K/sec" },
+      { "label": "SDK Footprint", "value": "3.4 KB" },
+      { "label": "Query Speed", "value": "19ms" }
+    ],
+    "challenge": "Capture 60fps frame-timing telemetry in client browsers without introducing observer overhead to the host application.",
+    "solution": "Offloaded frame aggregation to a dedicated Web Worker paired with high-density Canvas waterfall and FPS histogram graphs.",
+    "deliverables": [
+      "3.4KB zero-dependency browser telemetry SDK",
+      "High-density Canvas waterfall & FPS graphs",
+      "Web Worker frame-budget aggregator",
+      "Automated anomaly alerting UI"
+    ]
+  }
+]

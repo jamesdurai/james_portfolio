@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AlertTriangle, ArrowUpRight, RefreshCw } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
+import { IS_LOCAL_JSON_MODE } from '../services/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -401,7 +402,11 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
 
       {/* Bottom cue */}
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-        <span>LIVE MONGODB FEED // GET /API/PROJECTS</span>
+        <span>
+          {IS_LOCAL_JSON_MODE
+            ? 'JSON DATA FEED // FRONTEND PREVIEW'
+            : 'LIVE MONGODB FEED // GET /API/PROJECTS'}
+        </span>
         <span className="text-zinc-400">CLICK ANY CARD FOR DOSSIER ↗</span>
       </div>
     </section>

@@ -123,7 +123,7 @@ export default function Hero({ ready = true }) {
                       {word.split('').map((char, charIdx) => (
                         <span
                           key={`${lineIdx}-${wordIdx}-${charIdx}`}
-                          className={`hero-char inline-block will-change-transform ${
+                          className={`hero-char text-[120px] inline-block will-change-transform ${
                             isAccentLine && wordIdx === 0
                               ? 'text-[#BEF264]'
                               : 'text-[#FAFAFA]'

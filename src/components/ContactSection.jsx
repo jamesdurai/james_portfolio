@@ -8,6 +8,7 @@ import {
   PROJECT_TYPES,
   useContactForm,
 } from '../hooks/useContactForm';
+import { IS_LOCAL_JSON_MODE } from '../services/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -236,7 +237,9 @@ export default function ContactSection({ onNotify }) {
             {/* Submit Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                MONGODB + NODEMAILER // POST /API/CONTACT
+                {IS_LOCAL_JSON_MODE
+                  ? 'LOCAL JSON STORAGE // FRONTEND MODE'
+                  : 'MONGODB + NODEMAILER // POST /API/CONTACT'}
               </span>
 
               <MagneticButton
