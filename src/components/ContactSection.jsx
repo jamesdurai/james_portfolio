@@ -1,35 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import MagneticButton from './MagneticButton';
+import {
+  BUDGET_TIERS,
+  PROJECT_TYPES,
+  useContactForm,
+} from '../hooks/useContactForm';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PROJECT_TYPES = [
-  'Interactive Flagship',
-  'Design System + Motion',
-  'WebGL / Product Launch',
-  'Creative Frontend Audit',
-];
-
-const BUDGET_TIERS = ['$10k – $15k', '$15k – $30k', '$30k – $60k', '$60k+'];
-
 /**
  * ContactSection
- * Animated editorial inquiry form wired directly to POST /api/contact.
+ * Animated editorial inquiry form wired to Express + MongoDB + Nodemailer via POST /api/contact.
  */
-export default function ContactSection() {
+export default function ContactSection({ onNotify }) {
   const sectionRef = useRef(null);
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    projectType: PROJECT_TYPES[0],
-    budget: BUDGET_TIERS[1],
-    message: '',
-  });
-  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
-  const [feedback, setFeedback] = useState('');
+  const { formState, updateField, status, feedback, handleSubmit } =
+    useContactForm({ onNotify });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -61,42 +50,6 @@ export default function ContactSection() {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus('submitting');
-    setFeedback('');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formState),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          data.error || 'Unable to send brief right now. Please try again.'
-        );
-      }
-
-      setStatus('success');
-      setFeedback(
-        `Brief received (${data.id || 'confirmed'}). I will reply within 24 hours.`
-      );
-      setFormState((prev) => ({
-        ...prev,
-        name: '',
-        email: '',
-        message: '',
-      }));
-    } catch (err) {
-      setStatus('error');
-      setFeedback(err.message || 'Network error while sending inquiry.');
-    }
-  };
-
   return (
     <section
       id="contact"
@@ -119,7 +72,7 @@ export default function ContactSection() {
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-400">
               Currently booking select Q2/Q3 engagements for high-craft product
-              launches, interactive brand experiences, and motion engineering.
+              launches, full-stack web applications, and motion engineering.
             </p>
           </div>
 
@@ -164,9 +117,7 @@ export default function ContactSection() {
                       key={type}
                       type="button"
                       data-cursor="pointer"
-                      onClick={() =>
-                        setFormState((prev) => ({ ...prev, projectType: type }))
-                      }
+                      onClick={() => updateField('projectType', type)}
                       className={`rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all ${
                         active
                           ? 'bg-[#BEF264] text-[#09090B] font-semibold'
@@ -193,9 +144,7 @@ export default function ContactSection() {
                       key={tier}
                       type="button"
                       data-cursor="pointer"
-                      onClick={() =>
-                        setFormState((prev) => ({ ...prev, budget: tier }))
-                      }
+                      onClick={() => updateField('budget', tier)}
                       className={`rounded-xl px-3 py-2.5 font-mono text-xs transition-all ${
                         active
                           ? 'border border-[#BEF264] bg-[#BEF264]/15 text-[#BEF264] font-semibold'
@@ -222,11 +171,10 @@ export default function ContactSection() {
                   id="contact-name"
                   type="text"
                   required
+                  minLength={2}
                   placeholder="Elena Rostova"
                   value={formState.name}
-                  onChange={(e) =>
-                    setFormState((prev) => ({ ...prev, name: e.target.value }))
-                  }
+                  onChange={(e) => updateField('name', e.target.value)}
                   className="w-full border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
                 />
               </div>
@@ -244,9 +192,7 @@ export default function ContactSection() {
                   required
                   placeholder="elena@studio.io"
                   value={formState.email}
-                  onChange={(e) =>
-                    setFormState((prev) => ({ ...prev, email: e.target.value }))
-                  }
+                  onChange={(e) => updateField('email', e.target.value)}
                   className="w-full border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
                 />
               </div>
@@ -263,17 +209,16 @@ export default function ContactSection() {
               <textarea
                 id="contact-message"
                 required
+                minLength={10}
                 rows={4}
                 placeholder="Tell me about the product, launch window, and desired motion feel..."
                 value={formState.message}
-                onChange={(e) =>
-                  setFormState((prev) => ({ ...prev, message: e.target.value }))
-                }
+                onChange={(e) => updateField('message', e.target.value)}
                 className="w-full resize-none border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
               />
             </div>
 
-            {/* Feedback Banner */}
+            {/* Inline Status Feedback */}
             {status !== 'idle' && feedback && (
               <div
                 role="status"
@@ -291,7 +236,7 @@ export default function ContactSection() {
             {/* Submit Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                WIRED TO POST /API/CONTACT
+                MONGODB + NODEMAILER // POST /API/CONTACT
               </span>
 
               <MagneticButton

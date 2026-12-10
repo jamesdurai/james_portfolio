@@ -10,11 +10,13 @@ import HorizontalProjects from './components/HorizontalProjects';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import CaseStudyDrawer from './components/CaseStudyDrawer';
+import ToastContainer from './components/ToastContainer';
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
   const [preloaderActive, setPreloaderActive] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [toasts, setToasts] = useState([]);
 
   const handleRevealStart = useCallback(() => {
     setHeroReady(true);
@@ -22,6 +24,15 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderActive(false);
+  }, []);
+
+  const pushToast = useCallback((toast) => {
+    const id = `toast_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev.slice(-2), { ...toast, id }]);
+  }, []);
+
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const isScrollLocked = preloaderActive || Boolean(selectedProject);
@@ -48,8 +59,11 @@ export default function App() {
           <Hero ready={heroReady} />
           <BioScrub />
           <TechMarquee />
-          <HorizontalProjects onSelectProject={setSelectedProject} />
-          <ContactSection />
+          <HorizontalProjects
+            onSelectProject={setSelectedProject}
+            onNotify={pushToast}
+          />
+          <ContactSection onNotify={pushToast} />
         </main>
 
         <Footer />
@@ -58,6 +72,8 @@ export default function App() {
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
+
+        <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </div>
     </SmoothScroll>
   );

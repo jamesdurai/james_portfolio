@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/portfolioData';
+import { AlertTriangle, ArrowUpRight, RefreshCw } from 'lucide-react';
+import { useProjects } from '../hooks/useProjects';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const CATEGORY_FILTERS = [
+  { id: 'all', label: 'All Work' },
+  { id: 'fullstack', label: 'Full-Stack' },
+  { id: 'creative', label: 'Creative' },
+  { id: 'systems', label: 'Systems' },
+];
 
 function ProjectArtwork({ style }) {
   if (style === 'waveform') {
@@ -76,7 +83,7 @@ function ProjectArtwork({ style }) {
           <circle cx="255" cy="30" r="4" fill="#FAFAFA" />
         </svg>
         <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-          DOWNFORCE // 840 KG @ 260 KM/H
+          REALTIME TELEMETRY // 60FPS
         </div>
       </div>
     );
@@ -90,7 +97,28 @@ function ProjectArtwork({ style }) {
         </div>
       </div>
       <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-        ARCHIVE // 90+ INSTALLATIONS
+        ARCHIVE // MONGODB INDEXED
+      </div>
+    </div>
+  );
+}
+
+function ProjectSkeletonCard() {
+  return (
+    <div className="flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-white/10 bg-[#111115] p-5 sm:p-7 animate-pulse">
+      <div className="flex items-center justify-between pb-4">
+        <div className="h-3 w-36 rounded bg-white/10" />
+        <div className="h-3 w-12 rounded bg-white/10" />
+      </div>
+      <div className="h-52 sm:h-64 w-full rounded-2xl border border-white/10 bg-white/[0.04]" />
+      <div className="mt-6 space-y-3">
+        <div className="h-8 w-2/3 rounded bg-white/10" />
+        <div className="h-4 w-5/6 rounded bg-white/5" />
+        <div className="flex gap-2 pt-4 border-t border-white/10">
+          <div className="h-6 w-20 rounded-full bg-white/10" />
+          <div className="h-6 w-24 rounded-full bg-white/10" />
+          <div className="h-6 w-16 rounded-full bg-white/10" />
+        </div>
       </div>
     </div>
   );
@@ -98,18 +126,40 @@ function ProjectArtwork({ style }) {
 
 /**
  * HorizontalProjects
- * Pinned vertical-to-horizontal showcase using GSAP ScrollTrigger (`pin: true`).
- * Each oversized project card exposes `data-cursor="view"` for the custom cursor
- * and opens the CaseStudyDrawer on click.
+ * Pinned vertical-to-horizontal showcase backed by GET /api/projects.
+ * Supports category filtering, loading skeleton states, error retry,
+ * and recalculates ScrollTrigger track bounds when live data resolves.
  */
-export default function HorizontalProjects({ onSelectProject }) {
+export default function HorizontalProjects({ onSelectProject, onNotify }) {
   const sectionRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const progressFillRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const { projects, category, setCategory, isLoading, error, refetch } =
+    useProjects('all');
+
   useEffect(() => {
+    if (error) {
+      onNotify?.({
+        type: 'error',
+        title: 'Projects Sync Error',
+        description: error,
+      });
+    }
+  }, [error, onNotify]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+    if (progressFillRef.current) {
+      progressFillRef.current.style.transform = 'scaleX(0)';
+    }
+  }, [category, projects.length]);
+
+  useEffect(() => {
+    if (isLoading || !projects.length) return;
+
     const section = sectionRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
@@ -122,6 +172,8 @@ export default function HorizontalProjects({ onSelectProject }) {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
+      gsap.set(track, { x: 0 });
+
       const getScrollAmount = () => {
         return Math.max(0, track.scrollWidth - viewport.clientWidth);
       };
@@ -142,8 +194,8 @@ export default function HorizontalProjects({ onSelectProject }) {
               progressFillRef.current.style.transform = `scaleX(${self.progress})`;
             }
             const nextIdx = Math.min(
-              PROJECTS.length - 1,
-              Math.floor(self.progress * PROJECTS.length)
+              projects.length - 1,
+              Math.floor(self.progress * projects.length)
             );
             setActiveIndex((prev) => (prev !== nextIdx ? nextIdx : prev));
           },
@@ -151,8 +203,14 @@ export default function HorizontalProjects({ onSelectProject }) {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+    };
+  }, [isLoading, projects]);
+
+  const totalCount = projects.length;
 
   return (
     <section
@@ -160,8 +218,8 @@ export default function HorizontalProjects({ onSelectProject }) {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#09090B] py-20 sm:py-24"
     >
-      {/* Header strip */}
-      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex flex-wrap items-end justify-between gap-6">
+      {/* Header strip + category filter controls */}
+      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#BEF264]">
             03 // SELECTED WORKS
@@ -171,100 +229,179 @@ export default function HorizontalProjects({ onSelectProject }) {
           </h2>
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 tabular-nums">
-            <span className="text-[#BEF264] font-semibold">
-              {String(activeIndex + 1).padStart(2, '0')}
-            </span>{' '}
-            / {String(PROJECTS.length).padStart(2, '0')}
+        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-5">
+          {/* Category Filter Pills */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {CATEGORY_FILTERS.map((filter) => {
+              const active = category === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-cursor="pointer"
+                  onClick={() => setCategory(filter.id)}
+                  className={`rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
+                    active
+                      ? 'bg-[#BEF264] text-[#09090B] font-semibold'
+                      : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/30 hover:text-[#FAFAFA]'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
           </div>
-          <div className="h-[2px] w-28 sm:w-44 bg-white/10 overflow-hidden rounded-full">
-            <div
-              ref={progressFillRef}
-              style={{ transform: 'scaleX(0)' }}
-              className="h-full w-full origin-left bg-[#BEF264] will-change-transform"
-            />
+
+          <div className="flex items-center gap-4">
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 tabular-nums">
+              <span className="text-[#BEF264] font-semibold">
+                {totalCount > 0 ? String(activeIndex + 1).padStart(2, '0') : '00'}
+              </span>{' '}
+              / {String(totalCount).padStart(2, '0')}
+            </div>
+            <div className="h-[2px] w-24 sm:w-36 bg-white/10 overflow-hidden rounded-full">
+              <div
+                ref={progressFillRef}
+                style={{ transform: 'scaleX(0)' }}
+                className="h-full w-full origin-left bg-[#BEF264] will-change-transform"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Horizontal pinned track */}
+      {/* Horizontal pinned track / loading skeleton / error state */}
       <div ref={viewportRef} className="w-full overflow-hidden my-auto py-8">
-        <div
-          ref={trackRef}
-          className="flex items-stretch gap-6 sm:gap-10 px-6 sm:px-10 md:px-16 w-max will-change-transform"
-        >
-          {PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => onSelectProject?.(project)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectProject?.(project);
-                }
-              }}
-              data-cursor="view"
-              data-cursor-text="VIEW"
-              className="group relative flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-white/10 bg-[#111115] p-5 sm:p-7 transition-colors duration-300 hover:border-[#BEF264]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEF264]"
-            >
-              {/* Card top metadata */}
-              <div className="flex items-center justify-between gap-4 pb-4">
-                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-                  <span className="text-[#BEF264] font-semibold">
-                    {project.index}
-                  </span>
-                  <span>//</span>
-                  <span>{project.client}</span>
-                </div>
-                <span className="font-mono text-xs text-zinc-500">
-                  {project.year}
-                </span>
-              </div>
+        {isLoading ? (
+          <div className="flex items-stretch gap-6 sm:gap-10 px-6 sm:px-10 md:px-16 w-max">
+            <ProjectSkeletonCard />
+            <ProjectSkeletonCard />
+            <ProjectSkeletonCard />
+          </div>
+        ) : error ? (
+          <div className="mx-auto max-w-xl px-6">
+            <div className="rounded-3xl border border-red-400/30 bg-[#111115] p-8 text-center">
+              <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
+              <h3 className="mt-4 font-display text-2xl font-bold text-[#FAFAFA]">
+                Unable to Reach Projects API
+              </h3>
+              <p className="mt-2 text-sm text-zinc-400">{error}</p>
+              <button
+                type="button"
+                onClick={refetch}
+                data-cursor="pointer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#BEF264] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#09090B] hover:bg-[#d2f988] transition-colors"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Retry Connection</span>
+              </button>
+            </div>
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="mx-auto max-w-xl px-6 text-center">
+            <div className="rounded-3xl border border-white/10 bg-[#111115] p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                No projects found for category &ldquo;{category}&rdquo;.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div
+            ref={trackRef}
+            className="flex items-stretch gap-6 sm:gap-10 px-6 sm:px-10 md:px-16 w-max will-change-transform"
+          >
+            {projects.map((project, idx) => {
+              const stack = project.techStack || project.tags || [];
+              const displayIndex =
+                project.index || String(idx + 1).padStart(2, '0');
 
-              {/* Generative visual canvas */}
-              <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-2xl border border-white/10">
-                <ProjectArtwork style={project.visualStyle} />
-              </div>
+              return (
+                <article
+                  key={project._id || project.slug || project.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onSelectProject?.(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectProject?.(project);
+                    }
+                  }}
+                  data-cursor="view"
+                  data-cursor-text="VIEW"
+                  className="group relative flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-white/10 bg-[#111115] p-5 sm:p-7 transition-colors duration-300 hover:border-[#BEF264]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEF264]"
+                >
+                  {/* Card top metadata */}
+                  <div className="flex items-center justify-between gap-4 pb-4">
+                    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                      <span className="text-[#BEF264] font-semibold">
+                        {displayIndex}
+                      </span>
+                      <span>//</span>
+                      <span>{project.client || project.category}</span>
+                    </div>
 
-              {/* Card bottom title + stack */}
-              <div className="mt-6 flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#FAFAFA] group-hover:text-[#BEF264] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm sm:text-base text-zinc-400">
-                      {project.subtitle}
-                    </p>
+                    <div className="flex items-center gap-2.5">
+                      {project.featured && (
+                        <span className="rounded-full border border-[#BEF264]/40 bg-[#BEF264]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#BEF264]">
+                          Featured
+                        </span>
+                      )}
+                      <span className="font-mono text-xs text-zinc-500">
+                        {project.year || '2026'}
+                      </span>
+                    </div>
                   </div>
 
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#FAFAFA] transition-all duration-300 group-hover:bg-[#BEF264] group-hover:text-[#09090B] group-hover:border-[#BEF264]">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+                  {/* Generative visual canvas */}
+                  <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-2xl border border-white/10">
+                    <ProjectArtwork style={project.visualStyle} />
+                  </div>
 
-                <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+                  {/* Card bottom title + stack */}
+                  <div className="mt-6 flex flex-col gap-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#FAFAFA] group-hover:text-[#BEF264] transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm sm:text-base text-zinc-400 line-clamp-2">
+                          {project.subtitle || project.summary}
+                        </p>
+                      </div>
+
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#FAFAFA] transition-all duration-300 group-hover:bg-[#BEF264] group-hover:text-[#09090B] group-hover:border-[#BEF264]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                      {stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Bottom cue */}
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-        <span>SCROLL TO SCRUB TIMELINE</span>
+        <span>LIVE MONGODB FEED // GET /API/PROJECTS</span>
         <span className="text-zinc-400">CLICK ANY CARD FOR DOSSIER ↗</span>
       </div>
     </section>
