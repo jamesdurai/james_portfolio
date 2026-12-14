@@ -1,20 +1,20 @@
 export const HERO_META = {
-  name: 'James Durai',
-  monogram: 'JD/26',
-  role: 'Creative Frontend Developer & Motion Engineer',
-  location: 'INDIA / Remote',
-  availability: 'Available for Creative Projects',
+  name: 'JD Digital Agency',
+  monogram: 'JD DIGITAL',
+  role: 'Creative & Motion Engineering Agency',
+  location: 'INDIA / Global Studios',
+  availability: 'Accepting Q2 / Q3 Client Retainers',
   headlineLines: [
-    'CRAFTING',
+    'james',
     'KINETIC WEB',
     'EXPERIENCES',
   ],
   subcopy:
-    'Architecting 60fps WebGL interfaces, tactile scroll choreography, and design systems for ambitious product teams and studios.',
+    'A creative and motion engineering agency architecting 60fps WebGL flagships, tactile scroll choreography, and scalable design systems for ambitious brands and product teams.',
 };
 
 export const BIO_PARAGRAPH =
-  'I partner with visionary founders, design studios, and engineering teams to turn static brand narratives into fluid, tactile digital instruments. Every millisecond of easing, every pixel of typographic tension, and every GPU-composited scroll trigger is tuned for effortless 60fps immersion.';
+  'We partner with visionary founders, enterprise teams, and global brands to turn static narratives into fluid, tactile digital instruments. Every millisecond of easing, every pixel of typographic tension, and every GPU-composited scroll trigger is engineered for effortless 60fps immersion.';
 
 export const TECH_STACK_ROW_1 = [
   { name: 'React 19', category: 'UI Core' },

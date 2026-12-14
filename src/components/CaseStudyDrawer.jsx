@@ -79,15 +79,15 @@ export default function CaseStudyDrawer({ project, onClose }) {
                 CLIENT
               </div>
               <div className="mt-1 text-sm font-medium text-[#FDF4FF]">
-                {project.client || 'Studio Commission'}
+                {project.client || 'Enterprise Client'}
               </div>
             </div>
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A78BFA]/75">
-                ROLE
+                ENGAGEMENT
               </div>
               <div className="mt-1 text-sm font-medium text-[#FDF4FF]">
-                {project.role || 'Lead Engineer'}
+                {project.role || 'Agency Delivery'}
               </div>
             </div>
             <div>

@@ -45,7 +45,7 @@ export function useContactForm({ onNotify } = {}) {
         const data = await submitContactBrief(formState);
         const successMsg =
           data.message ||
-          `Brief received (${data.id || 'confirmed'}). I will reply within 24 hours.`;
+          `Brief received (${data.id || 'confirmed'}). Our team will reply within 24 hours.`;
 
         setStatus('success');
         setFeedback(successMsg);

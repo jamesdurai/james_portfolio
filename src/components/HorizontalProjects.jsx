@@ -226,10 +226,10 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
-            03 // SELECTED WORKS
+            03 // CLIENT CASE STUDIES
           </span>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#FDF4FF]">
-            Pinned Showcase
+            Selected Agency Work
           </h2>
         </div>
 
@@ -410,7 +410,7 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
             ? 'JSON DATA FEED // FRONTEND PREVIEW'
             : 'LIVE MONGODB FEED // GET /API/PROJECTS'}
         </span>
-        <span className="text-[#A78BFA]">CLICK ANY CARD FOR DOSSIER ↗</span>
+        <span className="text-[#A78BFA]">CLICK ANY CARD FOR CASE STUDY ↗</span>
       </div>
     </section>
   );

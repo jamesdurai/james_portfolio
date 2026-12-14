@@ -7,6 +7,10 @@ const apiTarget = process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:5000';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
+    host: '0.0.0.0',
+    allowedHosts: [
+      'witch-use-focused-ambassador.trycloudflare.com',
+    ],
     proxy: {
       '/api': {
         target: apiTarget,

@@ -2,7 +2,7 @@ import projectsData from '../data/projects.json';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const USE_REMOTE_API = import.meta.env.VITE_USE_API === 'true';
-const LOCAL_INQUIRIES_KEY = 'james_portfolio_inquiries';
+const LOCAL_INQUIRIES_KEY = 'jd_digital_agency_inquiries';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const IS_LOCAL_JSON_MODE = !USE_REMOTE_API;

@@ -4,9 +4,9 @@ import { useLenis } from './SmoothScroll';
 import { HERO_META } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { label: 'About', target: '#about' },
-  { label: 'Stack', target: '#stack' },
-  { label: 'Work', target: '#work' },
+  { label: 'Agency', target: '#about' },
+  { label: 'Capabilities', target: '#stack' },
+  { label: 'Case Studies', target: '#work' },
   { label: 'Contact', target: '#contact' },
 ];
 
@@ -65,7 +65,7 @@ export default function Navbar() {
           strength={0.28}
           className="rounded-full bg-gradient-to-r from-[#FB7185] to-[#F472B6] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#120B18] hover:brightness-110 transition-all shadow-[0_0_20px_rgba(251,113,133,0.25)]"
         >
-          <span>Let&apos;s Talk</span>
+          <span>Start a Project</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </MagneticButton>
       </nav>

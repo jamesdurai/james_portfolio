@@ -17,12 +17,21 @@ export default function Footer() {
     <footer className="bg-[#120B18] border-t border-[var(--border-subtle)] px-6 py-10 sm:px-10 md:px-16">
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA]/75">
-          <span className="text-[#FDF4FF]">© 2026 JAMES VANCE</span>
+          <span className="text-[#FDF4FF]">© 2026 JD DIGITAL AGENCY</span>
           <span>//</span>
-          <span>CRAFTED WITH LENIS + GSAP</span>
+          <span>CREATIVE &amp; MOTION ENGINEERING</span>
         </div>
 
         <div className="flex items-center gap-6">
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="pointer"
+            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] hover:text-[#FB7185] transition-colors"
+          >
+            LinkedIn
+          </a>
           <a
             href="https://github.com"
             target="_blank"

@@ -86,7 +86,7 @@ export default function Preloader({ onRevealStart, onComplete }) {
       <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#A78BFA]">
         <div className="flex items-center gap-2.5">
           <span className="inline-block h-2 w-2 rounded-full bg-[#FB7185] animate-pulse shadow-[0_0_10px_#FB7185]" />
-          <span>JAMES VANCE — PORTFOLIO // 2026</span>
+          <span>JD DIGITAL AGENCY // 2026</span>
         </div>
         <span className="hidden sm:inline">INITIALIZING MOTION ENGINE</span>
       </div>

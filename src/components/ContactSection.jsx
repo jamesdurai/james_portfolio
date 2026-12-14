@@ -62,7 +62,7 @@ export default function ContactSection({ onNotify }) {
         <div className="lg:col-span-5 flex flex-col justify-between gap-10">
           <div className="contact-reveal">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
-              04 // INITIATE BRIEF
+              04 // NEW BUSINESS BRIEF
             </span>
             <h2 className="mt-4 font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#FDF4FF]">
               LET&apos;S BUILD
@@ -72,25 +72,26 @@ export default function ContactSection({ onNotify }) {
               <span className="text-[#FB7185]">KINETIC.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-[#A78BFA]">
-              Currently booking select Q2/Q3 engagements for high-craft product
-              launches, full-stack web applications, and motion engineering.
+              Our team is currently booking select Q2/Q3 engagements for
+              flagship product launches, full-stack web platforms, and bespoke
+              motion engineering.
             </p>
           </div>
 
           <div className="contact-reveal space-y-4 border-t border-[var(--border-subtle)] pt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#A78BFA]">
             <div className="flex items-center justify-between">
-              <span className="text-[#A78BFA]/70">DIRECT MAIL</span>
+              <span className="text-[#A78BFA]/70">NEW BUSINESS</span>
               <a
-                href="mailto:hello@jamesvance.studio"
+                href="mailto:hello@jddigital.agency"
                 data-cursor="pointer"
                 className="text-[#FDF4FF] hover:text-[#FB7185] transition-colors"
               >
-                hello@jamesvance.studio
+                hello@jddigital.agency
               </a>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#A78BFA]/70">TIMEZONE</span>
-              <span className="text-[#FDF4FF]">PST (UTC-8)</span>
+              <span className="text-[#A78BFA]/70">STUDIO HOURS</span>
+              <span className="text-[#FDF4FF]">IST / GLOBAL REMOTE</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[#A78BFA]/70">RESPONSE SLA</span>
@@ -166,14 +167,14 @@ export default function ContactSection({ onNotify }) {
                   htmlFor="contact-name"
                   className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-2"
                 >
-                  03 // YOUR NAME
+                  03 // YOUR NAME &amp; COMPANY
                 </label>
                 <input
                   id="contact-name"
                   type="text"
                   required
                   minLength={2}
-                  placeholder="Elena Rostova"
+                  placeholder="Elena Rostova — Acme Labs"
                   value={formState.name}
                   onChange={(e) => updateField('name', e.target.value)}
                   className="w-full border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"
@@ -191,7 +192,7 @@ export default function ContactSection({ onNotify }) {
                   id="contact-email"
                   type="email"
                   required
-                  placeholder="elena@studio.io"
+                  placeholder="elena@acmelabs.io"
                   value={formState.email}
                   onChange={(e) => updateField('email', e.target.value)}
                   className="w-full border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"
@@ -212,7 +213,7 @@ export default function ContactSection({ onNotify }) {
                 required
                 minLength={10}
                 rows={4}
-                placeholder="Tell me about the product, launch window, and desired motion feel..."
+                placeholder="Tell our team about your product, launch window, and desired brand experience..."
                 value={formState.message}
                 onChange={(e) => updateField('message', e.target.value)}
                 className="w-full resize-none border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"

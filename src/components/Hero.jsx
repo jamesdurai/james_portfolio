@@ -104,9 +104,9 @@ export default function Hero({ ready = true }) {
           <span>{HERO_META.role}</span>
         </div>
 
-        <h1
+        <p
           aria-label={HERO_META.headlineLines.join(' ')}
-          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(3.1rem,9.8vw,9.5rem)] text-[#FDF4FF]"
+          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(3.1rem,9.8vw,9.5rem] text-[#FDF4FF]"
         >
           {HERO_META.headlineLines.map((line, lineIdx) => {
             const words = line.split(' ');
@@ -139,7 +139,7 @@ export default function Hero({ ready = true }) {
               </span>
             );
           })}
-        </h1>
+        </p>
       </div>
 
       {/* Bottom editorial split: narrative + magnetic CTAs */}

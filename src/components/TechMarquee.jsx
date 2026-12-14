@@ -34,10 +34,10 @@ export default function TechMarquee() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 md:px-16 mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
-            02 // CORE INSTRUMENTATION
+            02 // AGENCY CAPABILITIES
           </span>
           <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#FDF4FF]">
-            Stack &amp; Kinetic Tooling
+            Core Stack &amp; Motion Tooling
           </h2>
         </div>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#A78BFA]/75">

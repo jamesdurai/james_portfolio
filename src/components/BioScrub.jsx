@@ -6,9 +6,9 @@ import { BIO_PARAGRAPH } from '../data/portfolioData';
 gsap.registerPlugin(ScrollTrigger);
 
 const HIGHLIGHTS = [
-  { metric: '60 FPS', label: 'Consistent Render Target' },
-  { metric: '18+', label: 'Awwwards / FWA Mentions' },
-  { metric: '0.4s', label: 'Median Interaction Latency' },
+  { metric: '60 FPS', label: 'Production Render Standard' },
+  { metric: '18+', label: 'Awwwards / FWA Recognitions' },
+  { metric: '98%', label: 'Client Retention Rate' },
 ];
 
 /**
@@ -67,7 +67,7 @@ export default function BioScrub() {
         <div className="lg:col-span-4 flex flex-col justify-between gap-8">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
-              01 // PHILOSOPHY
+              01 // AGENCY PHILOSOPHY
             </span>
             <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FDF4FF]">
               Motion as Architecture,
