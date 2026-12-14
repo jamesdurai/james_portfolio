@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <SmoothScroll locked={isScrollLocked}>
-      <div className="relative min-h-screen bg-[#09090B] text-[#FAFAFA]">
+      <div className="relative min-h-screen bg-[#120B18] text-[#FDF4FF]">
         {/* Subtle global film grain */}
         <div
           aria-hidden="true"

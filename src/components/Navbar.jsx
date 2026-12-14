@@ -31,15 +31,15 @@ export default function Navbar() {
     <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#09090B]/70 px-4 py-2.5 sm:px-6 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)] pointer-events-auto"
+        className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-[var(--border-subtle)] bg-[#120B18]/75 px-4 py-2.5 sm:px-6 backdrop-blur-xl shadow-[0_12px_40px_rgba(8,3,14,0.55)] pointer-events-auto"
       >
         <a
           href="#hero"
           onClick={(e) => handleNavigate(e, '#hero')}
           data-cursor="pointer"
-          className="flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] uppercase text-[#FAFAFA] hover:text-[#BEF264] transition-colors"
+          className="flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] uppercase text-[#FDF4FF] hover:text-[#FB7185] transition-colors"
         >
-          <span className="h-2 w-2 rounded-full bg-[#BEF264]" />
+          <span className="h-2 w-2 rounded-full bg-[#FB7185] shadow-[0_0_10px_#FB7185]" />
           <span className="font-semibold">{HERO_META.monogram}</span>
         </a>
 
@@ -50,10 +50,10 @@ export default function Navbar() {
               href={item.target}
               onClick={(e) => handleNavigate(e, item.target)}
               data-cursor="pointer"
-              className="group relative font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:text-[#FAFAFA] transition-colors"
+              className="group relative font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] hover:text-[#FDF4FF] transition-colors"
             >
               <span>{item.label}</span>
-              <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-[#BEF264] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-gradient-to-r from-[#FB7185] to-[#F472B6] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>
@@ -63,7 +63,7 @@ export default function Navbar() {
           href="#contact"
           onClick={(e) => handleNavigate(e, '#contact')}
           strength={0.28}
-          className="rounded-full bg-[#BEF264] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#09090B] hover:bg-[#d2f988] transition-colors"
+          className="rounded-full bg-gradient-to-r from-[#FB7185] to-[#F472B6] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#120B18] hover:brightness-110 transition-all shadow-[0_0_20px_rgba(251,113,133,0.25)]"
         >
           <span>Let&apos;s Talk</span>
           <ArrowUpRight className="h-3.5 w-3.5" />

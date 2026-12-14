@@ -71,42 +71,42 @@ export default function Hero({ ready = true }) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#09090B] bg-obsidian-grid px-6 pt-32 pb-12 sm:px-10 md:px-16 md:pt-36 md:pb-16"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#120B18] bg-plum-grid px-6 pt-32 pb-12 sm:px-10 md:px-16 md:pt-36 md:pb-16"
     >
-      {/* Subtle ambient lime glow */}
+      {/* Subtle ambient coral & magenta glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full bg-[#BEF264]/10 blur-[140px]"
+        className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full bg-[#FB7185]/14 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-10%] h-[380px] w-[380px] rounded-full bg-[#BEF264]/5 blur-[130px]"
+        className="pointer-events-none absolute bottom-0 left-[-10%] h-[400px] w-[400px] rounded-full bg-[#F472B6]/10 blur-[135px]"
       />
 
       {/* Top metadata strip */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 hero-meta-reveal opacity-0">
-        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#BEF264] shadow-[0_0_12px_#BEF264]" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 hero-meta-reveal opacity-0">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
+          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#FB7185] shadow-[0_0_12px_#FB7185]" />
           <span>{HERO_META.availability}</span>
         </div>
 
-        <div className="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+        <div className="flex items-center gap-6 font-mono text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
           <span>{HERO_META.location}</span>
-          <span className="hidden sm:inline text-zinc-600">//</span>
-          <span className="hidden sm:inline text-[#FAFAFA]">60FPS MOTION SYSTEMS</span>
+          <span className="hidden sm:inline text-[#A78BFA]/45">//</span>
+          <span className="hidden sm:inline text-[#FDF4FF]">60FPS MOTION SYSTEMS</span>
         </div>
       </div>
 
       {/* Main kinetic display headline */}
       <div className="relative z-10 mx-auto w-full max-w-7xl my-auto py-12 md:py-16">
-        <div className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#BEF264] hero-meta-reveal opacity-0">
-          <Sparkles className="h-3.5 w-3.5" />
+        <div className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#F472B6] hero-meta-reveal opacity-0">
+          <Sparkles className="h-3.5 w-3.5 text-[#FB7185]" />
           <span>{HERO_META.role}</span>
         </div>
 
         <h1
           aria-label={HERO_META.headlineLines.join(' ')}
-          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(3.1rem,9.8vw,9.5rem)] text-[#FAFAFA]"
+          className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(3.1rem,9.8vw,9.5rem)] text-[#FDF4FF]"
         >
           {HERO_META.headlineLines.map((line, lineIdx) => {
             const words = line.split(' ');
@@ -125,8 +125,8 @@ export default function Hero({ ready = true }) {
                           key={`${lineIdx}-${wordIdx}-${charIdx}`}
                           className={`hero-char text-[120px] inline-block will-change-transform ${
                             isAccentLine && wordIdx === 0
-                              ? 'text-[#BEF264]'
-                              : 'text-[#FAFAFA]'
+                              ? 'text-[#FB7185]'
+                              : 'text-[#FDF4FF]'
                           }`}
                           style={{ opacity: 0 }}
                         >
@@ -143,8 +143,8 @@ export default function Hero({ ready = true }) {
       </div>
 
       {/* Bottom editorial split: narrative + magnetic CTAs */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-white/10 pt-8 hero-meta-reveal opacity-0">
-        <p className="max-w-xl text-base sm:text-lg leading-relaxed text-zinc-400">
+      <div className="relative z-10 mx-auto w-full max-w-7xl flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-[var(--border-subtle)] pt-8 hero-meta-reveal opacity-0">
+        <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#A78BFA]">
           {HERO_META.subcopy}
         </p>
 
@@ -152,7 +152,7 @@ export default function Hero({ ready = true }) {
           <MagneticButton
             onClick={() => scrollTo('#work')}
             strength={0.35}
-            className="rounded-full bg-[#BEF264] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#09090B] hover:bg-[#d2f988] transition-colors shadow-[0_0_30px_rgba(190,242,100,0.2)]"
+            className="rounded-full bg-gradient-to-r from-[#FB7185] to-[#F472B6] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#120B18] hover:brightness-110 transition-all shadow-[0_0_32px_rgba(251,113,133,0.28)]"
           >
             <span>Explore Selected Work</span>
             <ArrowDownRight className="h-4 w-4" />
@@ -161,7 +161,7 @@ export default function Hero({ ready = true }) {
           <MagneticButton
             onClick={() => scrollTo('#contact')}
             strength={0.28}
-            className="rounded-full border border-white/15 bg-white/[0.03] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FAFAFA] hover:border-[#BEF264]/60 hover:text-[#BEF264] transition-colors"
+            className="rounded-full border border-[#F472B6]/25 bg-[#1E1326]/70 px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FDF4FF] hover:border-[#FB7185]/70 hover:text-[#FB7185] transition-colors"
           >
             <span>Start a Brief</span>
           </MagneticButton>

@@ -106,10 +106,10 @@ export default function CustomCursor() {
         <div
           className={`flex items-center justify-center rounded-full transition-all duration-300 ease-out ${
             isView
-              ? 'h-12 px-5 bg-[#BEF264] text-[#09090B] shadow-[0_0_30px_rgba(190,242,100,0.45)] scale-100'
+              ? 'h-12 px-5 bg-gradient-to-r from-[#FB7185] to-[#F472B6] text-[#120B18] shadow-[0_0_30px_rgba(251,113,133,0.45)] scale-100'
               : isPointer
-              ? 'h-12 w-12 border border-[#BEF264]/90 bg-[#BEF264]/10 scale-110'
-              : 'h-9 w-9 border border-[#FAFAFA]/45 bg-transparent scale-100'
+              ? 'h-12 w-12 border border-[#FB7185]/90 bg-[#FB7185]/12 scale-110'
+              : 'h-9 w-9 border border-[#FDF4FF]/45 bg-transparent scale-100'
           }`}
         >
           {isView && (
@@ -131,8 +131,8 @@ export default function CustomCursor() {
             isView
               ? 'h-0 w-0 opacity-0'
               : isPointer
-              ? 'h-1.5 w-1.5 bg-[#BEF264]'
-              : 'h-1.5 w-1.5 bg-[#FAFAFA]'
+              ? 'h-1.5 w-1.5 bg-[#FB7185]'
+              : 'h-1.5 w-1.5 bg-[#FDF4FF]'
           }`}
         />
       </div>

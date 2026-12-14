@@ -17,8 +17,9 @@ const CATEGORY_FILTERS = [
 function ProjectArtwork({ style }) {
   if (style === 'waveform') {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#141418] via-[#09090B] to-[#11190B] p-6 flex items-center justify-center">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(190,242,100,0.22),transparent_55%)]" />
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#281833] via-[#120B18] to-[#2B1426] p-6 flex items-center justify-center">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(251,113,133,0.28),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_80%,rgba(244,114,182,0.18),transparent_55%)]" />
         <div className="relative flex items-end gap-1.5 h-32 w-full max-w-xs justify-center">
           {[32, 68, 48, 92, 60, 100, 74, 42, 86, 54, 96, 38, 70, 44].map(
             (height, idx) => (
@@ -26,13 +27,15 @@ function ProjectArtwork({ style }) {
                 key={idx}
                 style={{ height: `${height}%` }}
                 className={`w-2 rounded-full transition-transform duration-500 group-hover:scale-y-110 ${
-                  idx % 3 === 0 ? 'bg-[#BEF264]' : 'bg-white/25'
+                  idx % 3 === 0
+                    ? 'bg-gradient-to-t from-[#FB7185] to-[#F472B6]'
+                    : 'bg-[#FDF4FF]/25'
                 }`}
               />
             )
           )}
         </div>
-        <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#BEF264]/80">
+        <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#FB7185]/90">
           48KHZ // SPATIAL DSP ENGINE
         </div>
       </div>
@@ -41,19 +44,19 @@ function ProjectArtwork({ style }) {
 
   if (style === 'architecture') {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#16161B] via-[#09090B] to-[#121216] p-6 flex items-center justify-center">
-        <div className="absolute inset-0 bg-obsidian-grid opacity-70" />
-        <div className="relative w-full max-w-xs rounded-xl border border-white/15 bg-[#09090B]/90 p-4 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <span className="font-mono text-[10px] text-[#BEF264]">⌘ K // COMMAND</span>
-            <span className="h-2 w-2 rounded-full bg-[#BEF264]" />
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#261630] via-[#120B18] to-[#1E1326] p-6 flex items-center justify-center">
+        <div className="absolute inset-0 bg-plum-grid opacity-75" />
+        <div className="relative w-full max-w-xs rounded-xl border border-[#F472B6]/25 bg-[#120B18]/90 p-4 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+            <span className="font-mono text-[10px] text-[#FB7185]">⌘ K // COMMAND</span>
+            <span className="h-2 w-2 rounded-full bg-[#F472B6]" />
           </div>
           <div className="mt-3 space-y-2">
-            <div className="h-2.5 w-3/4 rounded bg-white/20" />
-            <div className="h-2.5 w-1/2 rounded bg-white/10" />
+            <div className="h-2.5 w-3/4 rounded bg-[#FDF4FF]/20" />
+            <div className="h-2.5 w-1/2 rounded bg-[#A78BFA]/20" />
             <div className="mt-3 flex gap-2">
-              <span className="h-6 w-16 rounded bg-[#BEF264]/20 border border-[#BEF264]/40" />
-              <span className="h-6 w-20 rounded bg-white/5 border border-white/10" />
+              <span className="h-6 w-16 rounded bg-[#FB7185]/20 border border-[#FB7185]/45" />
+              <span className="h-6 w-20 rounded bg-[#F472B6]/10 border border-[var(--border-subtle)]" />
             </div>
           </div>
         </div>
@@ -63,10 +66,10 @@ function ProjectArtwork({ style }) {
 
   if (style === 'telemetry') {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#0F130C] via-[#09090B] to-[#131316] p-6 flex items-center justify-center">
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#2A152C] via-[#120B18] to-[#1E1326] p-6 flex items-center justify-center">
         <svg
           viewBox="0 0 320 140"
-          className="w-full max-w-sm text-[#BEF264] transition-transform duration-500 group-hover:scale-105"
+          className="w-full max-w-sm text-[#FB7185] transition-transform duration-500 group-hover:scale-105"
           fill="none"
         >
           <path
@@ -76,14 +79,14 @@ function ProjectArtwork({ style }) {
           />
           <path
             d="M10 125 C 85 120, 120 70, 180 78 C 235 85, 270 52, 310 56"
-            stroke="rgba(250,250,250,0.25)"
+            stroke="rgba(167,139,250,0.4)"
             strokeWidth="1.5"
             strokeDasharray="4 4"
           />
-          <circle cx="160" cy="45" r="5" fill="#BEF264" />
-          <circle cx="255" cy="30" r="4" fill="#FAFAFA" />
+          <circle cx="160" cy="45" r="5" fill="#F472B6" />
+          <circle cx="255" cy="30" r="4" fill="#FDF4FF" />
         </svg>
-        <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+        <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
           REALTIME TELEMETRY // 60FPS
         </div>
       </div>
@@ -91,13 +94,13 @@ function ProjectArtwork({ style }) {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#18181D] via-[#09090B] to-[#0D0D10] p-6 flex items-center justify-center">
-      <div className="relative h-36 w-36 rounded-full border border-white/20 flex items-center justify-center transition-transform duration-700 group-hover:rotate-45">
-        <div className="h-24 w-24 rounded-full border border-[#BEF264]/60 flex items-center justify-center">
-          <div className="h-10 w-10 rounded-full bg-[#BEF264] shadow-[0_0_30px_rgba(190,242,100,0.5)]" />
+    <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#271834] via-[#120B18] to-[#1E1326] p-6 flex items-center justify-center">
+      <div className="relative h-36 w-36 rounded-full border border-[#A78BFA]/30 flex items-center justify-center transition-transform duration-700 group-hover:rotate-45">
+        <div className="h-24 w-24 rounded-full border border-[#F472B6]/60 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#FB7185] to-[#F472B6] shadow-[0_0_30px_rgba(251,113,133,0.55)]" />
         </div>
       </div>
-      <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+      <div className="absolute bottom-4 left-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
         ARCHIVE // MONGODB INDEXED
       </div>
     </div>
@@ -106,19 +109,19 @@ function ProjectArtwork({ style }) {
 
 function ProjectSkeletonCard() {
   return (
-    <div className="flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-white/10 bg-[#111115] p-5 sm:p-7 animate-pulse">
+    <div className="flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-[var(--border-subtle)] bg-[#1E1326] p-5 sm:p-7 animate-pulse">
       <div className="flex items-center justify-between pb-4">
-        <div className="h-3 w-36 rounded bg-white/10" />
-        <div className="h-3 w-12 rounded bg-white/10" />
+        <div className="h-3 w-36 rounded bg-[#F472B6]/15" />
+        <div className="h-3 w-12 rounded bg-[#F472B6]/15" />
       </div>
-      <div className="h-52 sm:h-64 w-full rounded-2xl border border-white/10 bg-white/[0.04]" />
+      <div className="h-52 sm:h-64 w-full rounded-2xl border border-[var(--border-subtle)] bg-[#120B18]/50" />
       <div className="mt-6 space-y-3">
-        <div className="h-8 w-2/3 rounded bg-white/10" />
-        <div className="h-4 w-5/6 rounded bg-white/5" />
-        <div className="flex gap-2 pt-4 border-t border-white/10">
-          <div className="h-6 w-20 rounded-full bg-white/10" />
-          <div className="h-6 w-24 rounded-full bg-white/10" />
-          <div className="h-6 w-16 rounded-full bg-white/10" />
+        <div className="h-8 w-2/3 rounded bg-[#F472B6]/15" />
+        <div className="h-4 w-5/6 rounded bg-[#F472B6]/10" />
+        <div className="flex gap-2 pt-4 border-t border-[var(--border-subtle)]">
+          <div className="h-6 w-20 rounded-full bg-[#F472B6]/15" />
+          <div className="h-6 w-24 rounded-full bg-[#F472B6]/15" />
+          <div className="h-6 w-16 rounded-full bg-[#F472B6]/15" />
         </div>
       </div>
     </div>
@@ -217,15 +220,15 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
     <section
       id="work"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#09090B] py-20 sm:py-24"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#120B18] py-20 sm:py-24"
     >
       {/* Header strip + category filter controls */}
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#BEF264]">
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
             03 // SELECTED WORKS
           </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#FAFAFA]">
+          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#FDF4FF]">
             Pinned Showcase
           </h2>
         </div>
@@ -249,8 +252,8 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
                   onClick={() => setCategory(filter.id)}
                   className={`rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
                     active
-                      ? 'bg-[#BEF264] text-[#09090B] font-semibold'
-                      : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/30 hover:text-[#FAFAFA]'
+                      ? 'bg-gradient-to-r from-[#FB7185] to-[#F472B6] text-[#120B18] font-semibold'
+                      : 'border border-[var(--border-subtle)] bg-[#1E1326]/70 text-[#A78BFA] hover:border-[#F472B6]/45 hover:text-[#FDF4FF]'
                   }`}
                 >
                   {filter.label}
@@ -260,17 +263,17 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 tabular-nums">
-              <span className="text-[#BEF264] font-semibold">
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#A78BFA] tabular-nums">
+              <span className="text-[#FB7185] font-semibold">
                 {totalCount > 0 ? String(activeIndex + 1).padStart(2, '0') : '00'}
               </span>{' '}
               / {String(totalCount).padStart(2, '0')}
             </div>
-            <div className="h-[2px] w-24 sm:w-36 bg-white/10 overflow-hidden rounded-full">
+            <div className="h-[2px] w-24 sm:w-36 bg-[#F472B6]/15 overflow-hidden rounded-full">
               <div
                 ref={progressFillRef}
                 style={{ transform: 'scaleX(0)' }}
-                className="h-full w-full origin-left bg-[#BEF264] will-change-transform"
+                className="h-full w-full origin-left bg-gradient-to-r from-[#FB7185] to-[#F472B6] will-change-transform"
               />
             </div>
           </div>
@@ -287,17 +290,17 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
           </div>
         ) : error ? (
           <div className="mx-auto max-w-xl px-6">
-            <div className="rounded-3xl border border-red-400/30 bg-[#111115] p-8 text-center">
+            <div className="rounded-3xl border border-red-400/30 bg-[#1E1326] p-8 text-center">
               <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
-              <h3 className="mt-4 font-display text-2xl font-bold text-[#FAFAFA]">
+              <h3 className="mt-4 font-display text-2xl font-bold text-[#FDF4FF]">
                 Unable to Reach Projects API
               </h3>
-              <p className="mt-2 text-sm text-zinc-400">{error}</p>
+              <p className="mt-2 text-sm text-[#A78BFA]">{error}</p>
               <button
                 type="button"
                 onClick={refetch}
                 data-cursor="pointer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#BEF264] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#09090B] hover:bg-[#d2f988] transition-colors"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FB7185] to-[#F472B6] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#120B18] hover:brightness-110 transition-all"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Retry Connection</span>
@@ -306,8 +309,8 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
           </div>
         ) : projects.length === 0 ? (
           <div className="mx-auto max-w-xl px-6 text-center">
-            <div className="rounded-3xl border border-white/10 bg-[#111115] p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[#1E1326] p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
                 No projects found for category &ldquo;{category}&rdquo;.
               </p>
             </div>
@@ -336,12 +339,12 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
                   }}
                   data-cursor="view"
                   data-cursor-text="VIEW"
-                  className="group relative flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-white/10 bg-[#111115] p-5 sm:p-7 transition-colors duration-300 hover:border-[#BEF264]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEF264]"
+                  className="group relative flex flex-col justify-between w-[85vw] sm:w-[70vw] md:w-[56vw] lg:w-[46vw] xl:w-[42vw] shrink-0 rounded-3xl border border-[var(--border-subtle)] bg-[#1E1326] p-5 sm:p-7 transition-colors duration-300 hover:border-[#F472B6]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB7185]"
                 >
                   {/* Card top metadata */}
                   <div className="flex items-center justify-between gap-4 pb-4">
-                    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-                      <span className="text-[#BEF264] font-semibold">
+                    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
+                      <span className="text-[#FB7185] font-semibold">
                         {displayIndex}
                       </span>
                       <span>//</span>
@@ -350,18 +353,18 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
 
                     <div className="flex items-center gap-2.5">
                       {project.featured && (
-                        <span className="rounded-full border border-[#BEF264]/40 bg-[#BEF264]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#BEF264]">
+                        <span className="rounded-full border border-[#F472B6]/45 bg-[#F472B6]/12 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F472B6]">
                           Featured
                         </span>
                       )}
-                      <span className="font-mono text-xs text-zinc-500">
+                      <span className="font-mono text-xs text-[#A78BFA]/70">
                         {project.year || '2026'}
                       </span>
                     </div>
                   </div>
 
                   {/* Generative visual canvas */}
-                  <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-2xl border border-white/10">
+                  <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)]">
                     <ProjectArtwork style={project.visualStyle} />
                   </div>
 
@@ -369,24 +372,24 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
                   <div className="mt-6 flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#FAFAFA] group-hover:text-[#BEF264] transition-colors">
+                        <h3 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#FDF4FF] group-hover:text-[#FB7185] transition-colors">
                           {project.title}
                         </h3>
-                        <p className="mt-1.5 text-sm sm:text-base text-zinc-400 line-clamp-2">
+                        <p className="mt-1.5 text-sm sm:text-base text-[#A78BFA] line-clamp-2">
                           {project.subtitle || project.summary}
                         </p>
                       </div>
 
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#FAFAFA] transition-all duration-300 group-hover:bg-[#BEF264] group-hover:text-[#09090B] group-hover:border-[#BEF264]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F472B6]/25 bg-[#120B18]/40 text-[#FDF4FF] transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-[#FB7185] group-hover:to-[#F472B6] group-hover:text-[#120B18] group-hover:border-[#FB7185]">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                    <div className="flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-4">
                       {stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400"
+                          className="rounded-full border border-[var(--border-subtle)] bg-[#120B18]/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A78BFA]"
                         >
                           {tech}
                         </span>
@@ -401,13 +404,13 @@ export default function HorizontalProjects({ onSelectProject, onNotify }) {
       </div>
 
       {/* Bottom cue */}
-      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-16 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#A78BFA]/70">
         <span>
           {IS_LOCAL_JSON_MODE
             ? 'JSON DATA FEED // FRONTEND PREVIEW'
             : 'LIVE MONGODB FEED // GET /API/PROJECTS'}
         </span>
-        <span className="text-zinc-400">CLICK ANY CARD FOR DOSSIER ↗</span>
+        <span className="text-[#A78BFA]">CLICK ANY CARD FOR DOSSIER ↗</span>
       </div>
     </section>
   );

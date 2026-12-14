@@ -14,10 +14,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#09090B] border-t border-white/10 px-6 py-10 sm:px-10 md:px-16">
+    <footer className="bg-[#120B18] border-t border-[var(--border-subtle)] px-6 py-10 sm:px-10 md:px-16">
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-          <span className="text-[#FAFAFA]">© 2026 JAMES VANCE</span>
+        <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA]/75">
+          <span className="text-[#FDF4FF]">© 2026 JAMES VANCE</span>
           <span>//</span>
           <span>CRAFTED WITH LENIS + GSAP</span>
         </div>
@@ -28,7 +28,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             data-cursor="pointer"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:text-[#BEF264] transition-colors"
+            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] hover:text-[#FB7185] transition-colors"
           >
             GitHub
           </a>
@@ -37,7 +37,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             data-cursor="pointer"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:text-[#BEF264] transition-colors"
+            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] hover:text-[#FB7185] transition-colors"
           >
             X / Twitter
           </a>
@@ -45,7 +45,7 @@ export default function Footer() {
             onClick={scrollToTop}
             strength={0.3}
             aria-label="Back to top"
-            className="h-10 w-10 rounded-full border border-white/15 bg-white/[0.03] text-[#FAFAFA] hover:border-[#BEF264] hover:text-[#BEF264] transition-colors"
+            className="h-10 w-10 rounded-full border border-[#F472B6]/25 bg-[#1E1326] text-[#FDF4FF] hover:border-[#FB7185] hover:text-[#FB7185] transition-colors"
           >
             <ArrowUp className="h-4 w-4" />
           </MagneticButton>

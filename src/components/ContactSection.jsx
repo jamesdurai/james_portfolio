@@ -55,46 +55,46 @@ export default function ContactSection({ onNotify }) {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-[#09090B] px-6 py-28 sm:px-10 md:px-16 md:py-36 border-t border-white/10"
+      className="relative bg-[#120B18] px-6 py-28 sm:px-10 md:px-16 md:py-36 border-t border-[var(--border-subtle)]"
     >
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-14">
         {/* Left column */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-10">
           <div className="contact-reveal">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#BEF264]">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
               04 // INITIATE BRIEF
             </span>
-            <h2 className="mt-4 font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#FAFAFA]">
+            <h2 className="mt-4 font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.92] text-[#FDF4FF]">
               LET&apos;S BUILD
               <br />
               SOMETHING
               <br />
-              <span className="text-[#BEF264]">KINETIC.</span>
+              <span className="text-[#FB7185]">KINETIC.</span>
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-400">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-[#A78BFA]">
               Currently booking select Q2/Q3 engagements for high-craft product
               launches, full-stack web applications, and motion engineering.
             </p>
           </div>
 
-          <div className="contact-reveal space-y-4 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+          <div className="contact-reveal space-y-4 border-t border-[var(--border-subtle)] pt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#A78BFA]">
             <div className="flex items-center justify-between">
-              <span className="text-zinc-500">DIRECT MAIL</span>
+              <span className="text-[#A78BFA]/70">DIRECT MAIL</span>
               <a
                 href="mailto:hello@jamesvance.studio"
                 data-cursor="pointer"
-                className="text-[#FAFAFA] hover:text-[#BEF264] transition-colors"
+                className="text-[#FDF4FF] hover:text-[#FB7185] transition-colors"
               >
                 hello@jamesvance.studio
               </a>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-zinc-500">TIMEZONE</span>
-              <span className="text-[#FAFAFA]">PST (UTC-8)</span>
+              <span className="text-[#A78BFA]/70">TIMEZONE</span>
+              <span className="text-[#FDF4FF]">PST (UTC-8)</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-zinc-500">RESPONSE SLA</span>
-              <span className="text-[#BEF264]">&lt; 24 HOURS</span>
+              <span className="text-[#A78BFA]/70">RESPONSE SLA</span>
+              <span className="text-[#F472B6]">&lt; 24 HOURS</span>
             </div>
           </div>
         </div>
@@ -103,11 +103,11 @@ export default function ContactSection({ onNotify }) {
         <div className="lg:col-span-7 contact-reveal">
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-white/10 bg-[#111115] p-6 sm:p-10 space-y-8 shadow-2xl"
+            className="rounded-3xl border border-[var(--border-subtle)] bg-[#1E1326] p-6 sm:p-10 space-y-8 shadow-2xl"
           >
             {/* Scope selector */}
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-3">
                 01 // ENGAGEMENT SCOPE
               </label>
               <div className="flex flex-wrap gap-2.5">
@@ -121,8 +121,8 @@ export default function ContactSection({ onNotify }) {
                       onClick={() => updateField('projectType', type)}
                       className={`rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all ${
                         active
-                          ? 'bg-[#BEF264] text-[#09090B] font-semibold'
-                          : 'border border-white/10 bg-white/[0.02] text-zinc-300 hover:border-white/30'
+                          ? 'bg-gradient-to-r from-[#FB7185] to-[#F472B6] text-[#120B18] font-semibold'
+                          : 'border border-[var(--border-subtle)] bg-[#120B18]/45 text-[#FDF4FF]/80 hover:border-[#F472B6]/45 hover:text-[#FDF4FF]'
                       }`}
                     >
                       {type}
@@ -134,7 +134,7 @@ export default function ContactSection({ onNotify }) {
 
             {/* Budget selector */}
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-3">
                 02 // ESTIMATED BUDGET
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -148,8 +148,8 @@ export default function ContactSection({ onNotify }) {
                       onClick={() => updateField('budget', tier)}
                       className={`rounded-xl px-3 py-2.5 font-mono text-xs transition-all ${
                         active
-                          ? 'border border-[#BEF264] bg-[#BEF264]/15 text-[#BEF264] font-semibold'
-                          : 'border border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-[#FAFAFA]'
+                          ? 'border border-[#FB7185] bg-[#FB7185]/15 text-[#FB7185] font-semibold'
+                          : 'border border-[var(--border-subtle)] bg-[#120B18]/45 text-[#A78BFA] hover:border-[#F472B6]/45 hover:text-[#FDF4FF]'
                       }`}
                     >
                       {tier}
@@ -164,7 +164,7 @@ export default function ContactSection({ onNotify }) {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                  className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-2"
                 >
                   03 // YOUR NAME
                 </label>
@@ -176,14 +176,14 @@ export default function ContactSection({ onNotify }) {
                   placeholder="Elena Rostova"
                   value={formState.name}
                   onChange={(e) => updateField('name', e.target.value)}
-                  className="w-full border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
+                  className="w-full border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                  className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-2"
                 >
                   04 // WORK EMAIL
                 </label>
@@ -194,7 +194,7 @@ export default function ContactSection({ onNotify }) {
                   placeholder="elena@studio.io"
                   value={formState.email}
                   onChange={(e) => updateField('email', e.target.value)}
-                  className="w-full border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
+                  className="w-full border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function ContactSection({ onNotify }) {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-2"
+                className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#A78BFA] mb-2"
               >
                 05 // PROJECT BRIEF &amp; TIMELINE
               </label>
@@ -215,7 +215,7 @@ export default function ContactSection({ onNotify }) {
                 placeholder="Tell me about the product, launch window, and desired motion feel..."
                 value={formState.message}
                 onChange={(e) => updateField('message', e.target.value)}
-                className="w-full resize-none border-b border-white/15 bg-transparent py-3 text-base text-[#FAFAFA] placeholder:text-zinc-600 focus:border-[#BEF264] focus:outline-none transition-colors"
+                className="w-full resize-none border-b border-[#F472B6]/25 bg-transparent py-3 text-base text-[#FDF4FF] placeholder:text-[#A78BFA]/45 focus:border-[#FB7185] focus:outline-none transition-colors"
               />
             </div>
 
@@ -225,7 +225,7 @@ export default function ContactSection({ onNotify }) {
                 role="status"
                 className={`flex items-center gap-3 rounded-2xl border px-4 py-3 font-mono text-xs ${
                   status === 'success'
-                    ? 'border-[#BEF264]/40 bg-[#BEF264]/10 text-[#BEF264]'
+                    ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
                     : 'border-red-400/40 bg-red-500/10 text-red-300'
                 }`}
               >
@@ -236,7 +236,7 @@ export default function ContactSection({ onNotify }) {
 
             {/* Submit Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]/70">
                 {IS_LOCAL_JSON_MODE
                   ? 'LOCAL JSON STORAGE // FRONTEND MODE'
                   : 'MONGODB + NODEMAILER // POST /API/CONTACT'}
@@ -246,7 +246,7 @@ export default function ContactSection({ onNotify }) {
                 type="submit"
                 disabled={status === 'submitting'}
                 strength={0.32}
-                className="rounded-full bg-[#BEF264] px-8 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#09090B] hover:bg-[#d2f988] disabled:opacity-60 transition-colors"
+                className="rounded-full bg-gradient-to-r from-[#FB7185] to-[#F472B6] px-8 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#120B18] hover:brightness-110 disabled:opacity-60 transition-all shadow-[0_0_28px_rgba(251,113,133,0.28)]"
               >
                 {status === 'submitting' ? (
                   <>

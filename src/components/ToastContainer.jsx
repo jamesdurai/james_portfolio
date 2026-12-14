@@ -46,8 +46,8 @@ function ToastItem({ toast, onDismiss }) {
       ref={itemRef}
       role="status"
       aria-live="polite"
-      className={`pointer-events-auto relative w-80 sm:w-96 overflow-hidden rounded-2xl border bg-[#111116]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl ${
-        isError ? 'border-red-400/40' : 'border-[#BEF264]/45'
+      className={`pointer-events-auto relative w-80 sm:w-96 overflow-hidden rounded-2xl border bg-[#1E1326]/95 p-4 shadow-[0_20px_50px_rgba(8,3,14,0.65)] backdrop-blur-xl ${
+        isError ? 'border-red-400/40' : 'border-[#FB7185]/45'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -55,7 +55,7 @@ function ToastItem({ toast, onDismiss }) {
           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
             isError
               ? 'bg-red-500/15 text-red-300'
-              : 'bg-[#BEF264]/15 text-[#BEF264]'
+              : 'bg-[#FB7185]/15 text-[#FB7185]'
           }`}
         >
           {isError ? (
@@ -66,11 +66,11 @@ function ToastItem({ toast, onDismiss }) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FAFAFA]">
+          <div className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FDF4FF]">
             {toast.title}
           </div>
           {toast.description && (
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-1 text-xs leading-relaxed text-[#A78BFA]">
               {toast.description}
             </p>
           )}
@@ -81,17 +81,17 @@ function ToastItem({ toast, onDismiss }) {
           onClick={() => onDismiss(toast.id)}
           aria-label="Dismiss notification"
           data-cursor="pointer"
-          className="text-zinc-500 hover:text-[#FAFAFA] transition-colors"
+          className="text-[#A78BFA]/70 hover:text-[#FDF4FF] transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-[#F472B6]/15">
         <div
           ref={timerBarRef}
           className={`h-full w-full origin-left ${
-            isError ? 'bg-red-400' : 'bg-[#BEF264]'
+            isError ? 'bg-red-400' : 'bg-gradient-to-r from-[#FB7185] to-[#F472B6]'
           }`}
         />
       </div>

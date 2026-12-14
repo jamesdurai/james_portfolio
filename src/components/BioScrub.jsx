@@ -60,29 +60,29 @@ export default function BioScrub() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-[#09090B] px-6 py-28 sm:px-10 md:px-16 md:py-40 border-t border-white/10"
+      className="relative bg-[#120B18] px-6 py-28 sm:px-10 md:px-16 md:py-40 border-t border-[var(--border-subtle)]"
     >
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         {/* Left editorial label */}
         <div className="lg:col-span-4 flex flex-col justify-between gap-8">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#BEF264]">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FB7185]">
               01 // PHILOSOPHY
             </span>
-            <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
+            <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FDF4FF]">
               Motion as Architecture,
               <br />
-              <span className="text-zinc-500">Not Decoration.</span>
+              <span className="text-[#A78BFA]">Not Decoration.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 lg:grid-cols-1 gap-6 border-t border-white/10 pt-6">
+          <div className="grid grid-cols-3 lg:grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-6">
             {HIGHLIGHTS.map((item) => (
               <div key={item.label}>
-                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#FAFAFA]">
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#FDF4FF]">
                   {item.metric}
                 </div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 mt-1">
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]/80 mt-1">
                   {item.label}
                 </div>
               </div>
@@ -94,19 +94,23 @@ export default function BioScrub() {
         <div className="lg:col-span-8 flex items-center">
           <p
             ref={paragraphRef}
-            className="font-display text-[clamp(1.65rem,3.4vw,3.1rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-[#FAFAFA]"
+            className="font-display text-[clamp(1.65rem,3.4vw,3.1rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-[#FDF4FF]"
           >
             {words.map((word, idx) => {
-              const isAccent =
-                word.toLowerCase().includes('60fps') ||
-                word.toLowerCase().includes('tactile') ||
-                word.toLowerCase().includes('instruments.');
+              const lower = word.toLowerCase();
+              const isPrimaryAccent =
+                lower.includes('60fps') || lower.includes('tactile');
+              const isSecondaryAccent = lower.includes('instruments.');
 
               return (
                 <span
                   key={`${word}-${idx}`}
                   className={`bio-scrub-word inline-block mr-[0.28em] opacity-20 will-change-[opacity] ${
-                    isAccent ? 'text-[#BEF264]' : 'text-[#FAFAFA]'
+                    isPrimaryAccent
+                      ? 'text-[#FB7185]'
+                      : isSecondaryAccent
+                      ? 'text-[#F472B6]'
+                      : 'text-[#FDF4FF]'
                   }`}
                 >
                   {word}
